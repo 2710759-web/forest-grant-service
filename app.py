@@ -9503,8 +9503,14 @@ PROJECT_TITLE = (
 FSI_ATTRIBUTION = (
     "Проект реализован при поддержке Фонда содействия инновациям в рамках программы "
     "«Студенческий стартап» мероприятия «Платформа университетского "
-    "технологического предпринимательства» федерального проекта «Технологии»"
+    "технологического предпринимательства» федерального проекта «Технологии»."
 )
+SUPPORT_LINKS = {
+    "Фонда содействия инновациям": "https://fasie.ru/",
+    "«Студенческий стартап»": "https://fasie.ru/studstartup/",
+    "«Платформа университетского технологического предпринимательства»": "https://univertechpred.ru/",
+    "федерального проекта «Технологии»": "https://minobrnauki.gov.ru/platform_utp/",
+}
 PAGES = (
     "Главная", "Возможности", "Методика", "О проекте", "Анализ участка"
 )
@@ -9545,9 +9551,11 @@ def render_branding(base_dir: Path, *, compact: bool = False):
         st.image(Image.open(BytesIO(bundled_bytes("logo_platform"))), width=230)
         st.caption("Платформа университетского технологического предпринимательства")
     with columns[2]:
-        st.markdown(FSI_ATTRIBUTION)
-    st.caption("Официальные сайты: [ФСИ](https://fasie.ru/) · "
-               "[Платформа](https://univertechpred.ru/)")
+        # В отчёте Excel сохраняем тот же текст без разметки ссылок.
+        attribution = FSI_ATTRIBUTION
+        for label, url in SUPPORT_LINKS.items():
+            attribution = attribution.replace(label, f"[{label}]({url})")
+        st.markdown(attribution)
 
 
 def render_contacts(config: dict, *, full: bool = False):
